@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #123C32;
+  --color-charcoal: #172321;
+  --color-lime: #C5F36A;
+  --color-offwhite: #F5F6EF;
+  --color-sage: #DDE8DC;
+  --color-muted: #697570;
+  --color-muted-accessible: #4E5955;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F6EF;
+    color: #172321;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 3px solid #C5F36A;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #123C32;
+  }
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes gentleRide {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(10px) translateY(-2px);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-route-dash {
+  animation: routeDash 2.6s linear infinite;
+}
+
+.animate-gentle-ride {
+  animation: gentleRide 4.5s ease-in-out infinite;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom range slider for Road Design Simulator */
+input[type="range"].cycle-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: #DDE8DC;
+  cursor: pointer;
+}
+
+input[type="range"].cycle-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #123C32;
+  border: 3px solid #C5F36A;
+  box-shadow: 0 2px 6px rgba(23, 35, 33, 0.25);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].cycle-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].cycle-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #123C32;
+  border: 3px solid #C5F36A;
+  box-shadow: 0 2px 6px rgba(23, 35, 33, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-route-dash,
+  .animate-gentle-ride {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
